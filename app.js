@@ -37,7 +37,7 @@
       <path d="M458 70 C482 90 482 112 474 132 C470 142 458 142 458 150 V200" class="lead"/><rect x="450" y="146" width="16" height="32" rx="4" class="res"/><text x="444" y="167" text-anchor="end" class="s">10kΩ</text>
       <path d="M458 290 V350" class="lead"/><rect x="444" y="302" width="28" height="36" rx="4" class="cap"/><rect x="444" y="329" width="28" height="9" class="capw"/><text x="438" y="324" text-anchor="end" class="s">콘덴서</text>
       <circle cx="192" cy="432" r="17" class="jm"/><text x="192" y="438" text-anchor="middle" class="inv n">−</text><circle cx="330" cy="432" r="17" class="jp"/><text x="330" y="438" text-anchor="middle" class="inv n">+</text>
-      ${w('gnd', 'M192 449 C192 500 120 488 104 488', '충전기 검정 → − 이음')}${w('pos', 'M330 449 C330 508 140 502 104 500', '충전기 빨강 → + 이음')}
+      ${w('gnd', 'M192 449 C192 500 120 488 104 488', '충전기 − → − 이음')}${w('pos', 'M330 449 C330 508 140 502 104 500', '충전기 빨강 → + 이음')}
       <rect x="14" y="470" width="90" height="42" rx="6" class="esp"/><text x="59" y="496" text-anchor="middle" class="inv s">충전기 5V 3A</text>
       <rect x="524" y="420" width="96" height="80" rx="6" class="esp"/><text x="572" y="466" text-anchor="middle" class="inv s">서보 MG996R</text>
       ${w('pos', 'M347 432 C420 432 460 446 524 446', '+ 이음 → 서보 빨강')}${w('brn', 'M209 432 C260 500 400 474 524 474', '− 이음 → 서보 갈색')}${w('org', 'M330 130 C290 130 262 140 262 175 V360 C262 392 280 398 320 398 H500 C545 398 566 402 566 420', '15a → 서보 주황')}
@@ -49,6 +49,44 @@
       const k = .5, s2 = (x, y, w, h, t, n) => B(10 + x * k, 10 + y * k, w * k, h * k, t, n), one = [0, 1, 2], dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" class="dot"/>`;
        return `<figure><svg viewBox="0 0 470 320" role="img" aria-label="가진 폼보드 자르기"><rect x="10" y="10" width="450" height="300" class="sheet"/>${B(10, 10, 146, 280, '몸', '292×560')}${B(156, 10, 146, 280, '몸', '292×560')}<rect x="302" y="10" width="146" height="280" class="sheet"/><text x="375" y="146" text-anchor="middle" class="n">남겨 두기</text><text x="375" y="163" text-anchor="middle" class="s">자르지 않아요</text></svg></figure>`;
     },
+    idea() {
+      const b = (x, y, w, h, t, u) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" class="esp"/><text x="${x + w / 2}" y="${y + h / 2 + (u ? -2 : 5)}" text-anchor="middle" class="inv n">${t}</text>${u ? `<text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" class="inv s">${u}</text>` : ''}`;
+      return `<figure><svg viewBox="0 0 370 220" role="img" aria-label="서보 선 세 개가 가는 곳">${b(8, 20, 104, 74, '충전기', '5V 3A')}${b(8, 134, 104, 74, 'ESP32', '맥북 USB')}${b(258, 62, 104, 96, '서보')}
+      <path d="M112 42 C180 42 190 82 258 82" class="w pos"/><path d="M112 74 C180 74 190 110 258 110" class="w brn"/><path d="M112 150 C150 150 170 100 190 97" class="w brn"/><path d="M112 184 C190 184 190 138 258 138" class="w org"/><circle cx="190" cy="96" r="5" class="jm"/>
+      <text x="186" y="50" text-anchor="middle" class="n">빨강 +</text><text x="222" y="126" text-anchor="middle" class="s">갈색 −</text><text x="196" y="190" class="n">주황 신호</text></svg><figcaption>−는 충전기, 서보, ESP32 셋이 모두 이어져야 해요. 신호는 저항을 거쳐 가요.</figcaption></figure>`;
+    },
+    cable() {
+      const L = [['빨강', 'pos', '+ 로 써요', 1], ['회색 (또는 검정)', 'brn', '− 로 써요. 재 보고!', 1], ['하양', 'off', '테이프', 0], ['초록', 'off', '테이프', 0], ['맨선', 'off', '테이프', 0]];
+      return `<figure><svg viewBox="0 0 370 250" role="img" aria-label="케이블 자르기와 선 색깔"><rect x="8" y="22" width="34" height="24" rx="3" class="esp"/><path d="M42 34 H232" class="w brn"/><path d="M262 34 H322" class="w off"/><rect x="322" y="26" width="26" height="16" rx="8" class="capw"/><text x="247" y="41" text-anchor="middle" font-size="22">✂</text><text x="25" y="64" text-anchor="middle" class="n">A쪽</text><text x="138" y="64" text-anchor="middle" class="n">50~80cm 남기기</text><text x="320" y="64" text-anchor="middle" class="s">C쪽은 안 써요</text>
+      <path d="M8 160 H70" stroke="var(--ink)" stroke-width="14"/>${L.map((l, i) => `<path d="M70 160 C90 160 84 ${100 + i * 30} 110 ${100 + i * 30} H${l[3] ? 170 : 146}" class="w ${l[1]}"/>${l[3] ? `<path d="M170 ${100 + i * 30} h22" stroke="#c98a3c" stroke-width="4"/>` : `<rect x="142" y="${93 + i * 30}" width="24" height="14" rx="3" fill="var(--ink)"/>`}<text x="204" y="${105 + i * 30}"><tspan class="n">${l[0]}</tspan></text><text x="${l[3] && i ? 204 : 250}" y="${105 + i * 30 + (l[3] && i ? 14 : 0)}" class="s">${l[2]}</text>`).join('')}</svg><figcaption>검은 네모는 테이프예요. 색은 케이블마다 달라서 재 보고 정해요.</figcaption></figure>`;
+    },
+    jump() {
+      const pin = (x, y, d) => `<path d="M${x} ${y} h${d * 14}" stroke="var(--ink)" stroke-width="3"/>`, fem = (x, y) => `<rect x="${x}" y="${y - 7}" width="18" height="14" rx="2" class="esp"/>`, cut = (x, y) => `<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20">✂</text>`, ln = (a, b, y) => `<path d="M${a} ${y} H${b}" class="w sig"/>`, t = (x, y, s, c = 'n', a = 'start') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+      return `<figure><svg viewBox="0 0 370 270" role="img" aria-label="점퍼선 자르는 곳">
+      ${t(8, 18, '수-수 1개: 한가운데')}${pin(24, 42, -1)}${ln(24, 160, 42)}${cut(178, 42)}${ln(196, 332, 42)}${pin(332, 42, 1)}${t(90, 64, '㉮ 서보 빨강', 's', 'middle')}${t(265, 64, '㉯ 서보 갈색', 's', 'middle')}
+      ${t(8, 98, '수-수 2개: 한쪽 핀만')}${pin(24, 122, -1)}${ln(24, 300, 122)}${cut(318, 122)}${t(160, 112, '㉰ 40a에 꽂을 선', 's', 'middle')}${pin(24, 154, -1)}${ln(24, 300, 154)}${cut(318, 154)}${t(160, 144, '㉱ 20c에 꽂을 선', 's', 'middle')}
+      ${t(8, 196, '암-수 1개: 핀 쪽만')}${fem(8, 220)}${ln(26, 300, 220)}${cut(318, 220)}${t(160, 210, '㉲ VIN 옆 GND에 꽂을 선', 's', 'middle')}
+      ${t(8, 256, '나머지 점퍼선은 자르지 않아요.', 's')}</svg></figure>`;
+    },
+    step(n) {
+      const X = { a: 190, b: 222, c: 254, d: 286, e: 318 }, R = { 10: 80, 15: 130, 20: 190, 40: 260, 42: 310 };
+      const low = n > 2, P = (k, d, c) => k > n ? '' : `<path d="${d}" class="w ${c}" ${k < n ? 'opacity=".2"' : ''}/>`, G = (k, x) => k > n ? '' : `<g ${k < n ? 'opacity=".3"' : ''}>${x}</g>`;
+      const on = { 1: ['10c', '15c', '10e', '20e', '40e', '42e'], 2: ['10a', '20a', '42a', '20d'], 3: ['15a'], 4: ['40a'], 5: ['20c'] }[n];
+      const tip = (x, y, s, a = 'start') => `<text x="${x}" y="${y}" text-anchor="${a}" class="n" style="paint-order:stroke;stroke:var(--soft);stroke-width:4px">${s}</text>`;
+      return `<figure><svg viewBox="0 0 370 ${low ? 530 : 350}" role="img" aria-label="배선 ${n}번째 그림"><rect x="166" y="38" width="176" height="296" rx="8" class="bb"/>${Object.keys(X).map(c => `<text x="${X[c]}" y="57" text-anchor="middle" class="s">${c}</text>`).join('')}
+      ${Object.keys(R).map(r => `<rect x="178" y="${R[r] - 11}" width="152" height="22" rx="11" class="row"/>${Object.keys(X).map(c => `<circle cx="${X[c]}" cy="${R[r]}" r="4.5" class="hole"/>`).join('')}<text x="347" y="${R[r] + 5}" class="n">${r}</text>`).join('')}
+      ${n > 1 ? `<g ${n === 3 || n === 4 ? 'opacity=".35"' : ''}><rect x="6" y="50" width="86" height="196" rx="8" class="esp"/><text x="46" y="240" text-anchor="middle" class="inv n">ESP32</text>${[['D18', 80], ['GND', 145], ['(D15 옆)', 160], ['GND', 192], ['(VIN 옆)', 207]].map(p => `<text x="86" y="${p[1] + 4}" text-anchor="end" class="inv s">${p[0]}</text>`).join('')}</g>` : ''}
+      ${G(1, `<path d="M254 80 V130 M318 80 C338 100 338 170 318 190 M318 260 V310" class="lead"/><rect x="246" y="90" width="16" height="30" rx="4" class="res"/><rect x="325" y="120" width="16" height="30" rx="4" class="res"/><rect x="304" y="270" width="28" height="32" rx="4" class="cap"/><rect x="304" y="294" width="28" height="8" class="capw"/>${n === 1 ? tip(240, 110, '1kΩ', 'end') + tip(316, 160, '10kΩ', 'end') + tip(296, 284, '콘덴서', 'end') + tip(296, 300, '긴 다리가 40', 'end') : ''}`)}
+      ${P(2, 'M92 80 H190', 'sig')}${P(2, 'M92 150 C140 150 140 190 190 190', 'gnd')}${P(2, 'M190 310 C205 285 270 240 286 190', 'gnd')}
+      ${low ? `<rect x="8" y="472" width="104" height="48" rx="6" class="esp" ${n === 3 ? 'opacity=".3"' : ''}/><text x="60" y="501" text-anchor="middle" class="inv n">충전기</text><rect x="250" y="472" width="112" height="48" rx="6" class="esp"/><text x="306" y="501" text-anchor="middle" class="inv n">서보</text>` : ''}
+      ${P(3, 'M190 130 C120 130 132 360 170 420 C200 462 345 420 345 472', 'org')}
+      ${P(4, 'M190 260 C138 262 150 370 250 390', 'pos')}${P(4, 'M112 484 C190 484 230 440 250 390', 'pos')}${P(4, 'M306 472 C306 430 280 400 250 390', 'pos')}
+      ${P(5, 'M254 190 C240 235 140 225 122 330 C118 360 112 375 110 390', 'gnd')}${P(5, 'M92 196 C120 205 96 330 110 390', 'gnd')}${P(5, 'M50 472 C50 430 80 410 110 390', 'gnd')}${P(5, 'M268 472 C240 440 150 440 110 390', 'brn')}
+      ${G(4, '<circle cx="250" cy="390" r="17" class="jp"/><text x="250" y="396" text-anchor="middle" class="inv n">+</text>')}${G(5, '<circle cx="110" cy="390" r="17" class="jm"/><text x="110" y="396" text-anchor="middle" class="inv n">−</text>')}
+      ${on.map(h => { const x = X[h.slice(-1)], y = R[h.slice(0, -1)]; return `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="var(--red)" stroke-width="2.5"/>`; }).join('')}
+      ${n === 2 ? tip(100, 72, '파랑') : ''}${n === 3 ? tip(180, 420, '주황') : ''}${n === 4 ? tip(160, 350, '㉰') + tip(130, 478, '충전기 빨강') + tip(308, 440, '㉮') : ''}${n === 5 ? tip(146, 260, '㉱') + tip(80, 300, '㉲', 'end') + tip(10, 440, '충전기 −') + tip(196, 462, '㉯') : ''}</svg><figcaption>빨간 동그라미가 이번에 꽂는 구멍이에요.${n === 1 ? ' 10kΩ은 15줄을 건너뛰어요. 15e에는 아무것도 안 꽂아요.' : ''}${n > 1 ? ' 흐린 것은 앞에서 이미 한 거예요.' : ''}</figcaption></figure>`;
+    },
+    w1: () => FIG.step(1), w2: () => FIG.step(2), w3: () => FIG.step(3), w4: () => FIG.step(4), w5: () => FIG.step(5),
     plan() {
       const r = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="var(--ink)" stroke-width="2"/>`, t = (x, y, s, c = 'n', a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`, ar = (x, y) => `<path d="M${x} ${y} h34 m-9 -7 l9 7 l-9 7" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
       const W = 'color-mix(in srgb,var(--blue) 60%,var(--bg))', O = 'color-mix(in srgb,var(--blue) 22%,var(--bg))', G = 'color-mix(in srgb,var(--sub) 45%,var(--bg))';
