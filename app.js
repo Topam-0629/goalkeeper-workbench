@@ -49,6 +49,19 @@
       const k = .5, s2 = (x, y, w, h, t, n) => B(10 + x * k, 10 + y * k, w * k, h * k, t, n), one = [0, 1, 2], dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" class="dot"/>`;
        return `<figure><svg viewBox="0 0 470 320" role="img" aria-label="가진 폼보드 자르기"><rect x="10" y="10" width="450" height="300" class="sheet"/>${B(10, 10, 146, 280, '몸', '292×560')}${B(156, 10, 146, 280, '몸', '292×560')}<rect x="302" y="10" width="146" height="280" class="sheet"/><text x="375" y="146" text-anchor="middle" class="n">남겨 두기</text><text x="375" y="163" text-anchor="middle" class="s">자르지 않아요</text></svg></figure>`;
     },
+    board18() {
+      const X = x => 20 + x, Y = y => 250 - y;
+      const R = (y, t) => `<path d="M${X(278)} ${Y(y)} H${X(288)}" class="lead"/><text x="${X(291)}" y="${Y(y) + 5}" class="s">${t}</text>`, B = (x, t) => `<path d="M${X(x)} ${Y(0)} V${Y(-12)}" class="lead"/><text x="${X(x)}" y="${Y(-27)}" text-anchor="middle" class="s">${t}</text>`;
+      return `<figure><svg viewBox="0 0 370 310" role="img" aria-label="18mm 판에 그리는 선과 구멍 자리"><rect x="20" y="30" width="280" height="220" class="sheet"/><rect x="${X(0)}" y="${Y(190)}" width="185" height="190" class="cut"/><rect x="${X(188)}" y="${Y(170)}" width="90" height="170" class="cut"/>
+      <text x="${X(92)}" y="${Y(158)}" text-anchor="middle" class="n">받침판</text><text x="${X(92)}" y="${Y(141)}" text-anchor="middle" class="s">185×190</text><text x="${X(233)}" y="${Y(152)}" text-anchor="middle" class="n">회전판</text><text x="${X(233)}" y="${Y(137)}" text-anchor="middle" class="s">90×170</text>
+      <circle cx="${X(92.5)}" cy="${Y(88)}" r="7" class="dot"/><text x="${X(92.5)}" y="${Y(62)}" text-anchor="middle" class="n">지름 12</text><text x="${X(92.5)}" y="${Y(46)}" text-anchor="middle" class="s">아래에서 88</text>
+      ${[[18, '6.6'], [60, '8.5'], [120, '6.6']].map(h => `<circle cx="${X(233)}" cy="${Y(h[0])}" r="${h[1] / 2 + 1}" class="dot"/><text x="${X(226)}" y="${Y(h[0]) + 5}" text-anchor="end" class="n">${h[1]}</text>${R(h[0], h[0])}`).join('')}
+      ${B(92.5, '92.5')}${B(185, '185')}${B(233, '233')}${B(278, '278')}<text x="20" y="300" class="s">왼쪽 끝과 아래 끝에서 잰 값</text></svg><figcaption>숫자는 mm예요. 185와 188 사이는 톱이 지나가는 자리예요. 위쪽 점선 부분은 남는 나무예요.</figcaption></figure>`;
+    },
+    board10() {
+      return `<figure><svg viewBox="0 0 390 270" role="img" aria-label="바닥판 구멍 자리"><rect x="20" y="30" width="300" height="200" class="cut"/><text x="170" y="22" text-anchor="middle" class="n">앞</text><path d="M20 99 H320" class="mid"/>
+      ${[85, 150, 215].map(x => `<circle cx="${20 + x}" cy="99" r="4" class="dot"/><path d="M${20 + x} 230 V240" class="lead"/><text x="${20 + x}" y="256" text-anchor="middle" class="s">${x}</text>`).join('')}<path d="M330 30 V99 M325 30 H335 M325 99 H335" class="lead"/><text x="340" y="69" class="n">69</text><text x="170" y="150" text-anchor="middle" class="n">지름 4.5 세 곳</text><text x="170" y="168" text-anchor="middle" class="s">300×200 그대로</text></svg><figcaption>아래 숫자는 왼쪽 끝에서 잰 값이에요.</figcaption></figure>`;
+    },
     spare() {
       const B = (x, y, w, h, t, n) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="cut"/><text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" class="n">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 17}" text-anchor="middle" class="s">${n}</text>`;
       return `<figure><svg viewBox="0 0 300 470" role="img" aria-label="남겨 둔 폼보드 자르기"><rect x="10" y="10" width="234" height="448" class="sheet"/>${[0, 1, 2].map(i => B(10 + i * 40, 10, 40, 400, '띠', '')).join('')}${[0, 1, 2, 3].map(i => B(130, 10 + i * 96, 96, 96, '네모', '120×120')).join('')}</svg><figcaption>남겨 둔 칸 292×560. 띠는 50×500 세 장, 숫자는 mm예요.</figcaption></figure>`;
