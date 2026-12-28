@@ -47,7 +47,7 @@
     have() {
       const B = (x, y, w, h, t, n) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="cut"/><text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" class="n">${t}</text>${n ? `<text x="${x + w / 2}" y="${y + h / 2 + 17}" text-anchor="middle" class="s">${n}</text>` : ''}`;
       const k = .5, s2 = (x, y, w, h, t, n) => B(10 + x * k, 10 + y * k, w * k, h * k, t, n), one = [0, 1, 2], dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" class="dot"/>`;
-       return `<figure><svg viewBox="0 0 470 320" role="img" aria-label="가진 폼보드 자르기"><rect x="10" y="10" width="450" height="300" class="sheet"/>${B(10, 10, 146, 280, '몸', '292×560')}${B(156, 10, 146, 280, '몸', '292×560')}${one.map(i => B(302 + i * 25, 10, 25, 250, i + 1)).join('')}<text x="384" y="130" class="n">등판 띠</text><text x="384" y="147" class="s">50×500</text><text x="384" y="162" class="s">3장</text></svg></figure>`;
+       return `<figure><svg viewBox="0 0 470 320" role="img" aria-label="가진 폼보드 자르기"><rect x="10" y="10" width="450" height="300" class="sheet"/>${B(10, 10, 146, 280, '몸', '292×560')}${B(156, 10, 146, 280, '몸', '292×560')}<rect x="302" y="10" width="146" height="280" class="sheet"/><text x="375" y="146" text-anchor="middle" class="n">남겨 두기</text><text x="375" y="163" text-anchor="middle" class="s">자르지 않아요</text></svg></figure>`;
     },
     fresh() {
       const B = (x, y, w, h, t, n) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="cut"/><text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" class="n">${t}</text>${n ? `<text x="${x + w / 2}" y="${y + h / 2 + 17}" text-anchor="middle" class="s">${n}</text>` : ''}`;
