@@ -34,13 +34,13 @@ const Scene3D = (() => {
   const x = [1, 0, 0], y = [0, 1, 0], z = [0, 0, 1], nx = [-1, 0, 0], ny = [0, -1, 0], nz = [0, 0, -1];
 
   // 받침
-  bx('base', -150, -98, 12, 150, 202, 22, C.wood2);
-  bx('post', -95, -18, 22, 95, 0, 212, C.wood);
+  bx('base', -150, -78, 10, 150, 122, 22, 0xd9b27c);
+  bx('post', -92.5, -18, 22, 92.5, 0, 212, 0xd9b27c);
   for (const s of [-1, 1]) {
     const sh = new T.Shape(); sh.moveTo(0, 0); sh.lineTo(120, 0); sh.lineTo(0, 120);
     const m = add('gusset', new T.ExtrudeGeometry(sh, { depth: 18, bevelEnabled: false }), C.wood2);
     const M = new T.Matrix4().makeBasis(new T.Vector3(0, 1, 0), new T.Vector3(0, 0, 1), new T.Vector3(1, 0, 0)); M.setPosition(s > 0 ? 77 : -95, 0, 22); m.matrixAutoUpdate = false; m.matrix.copy(M);
-    bx('weight', s > 0 ? 98 : -148, 10, 22, s > 0 ? 148 : -98, 180, 135, C.bag);
+    bx('weight', s > 0 ? 98 : -148, 10, 22, s > 0 ? 148 : -98, 118, 135, C.bag);
     bx('towel', s > 0 ? 280 : -420, -117, 0, s > 0 ? 420 : -280, 20, 80, C.towel);
   }
   stl('p03', 'p03', x, z, ny, [0, 2.5, 110]);
@@ -48,7 +48,7 @@ const Scene3D = (() => {
   bx('servo', -10, 44, 100, 10, 81, 140.5, C.black); bx('servo', -10, 50, 93, 10, 53, 147.5, C.black);
   stl('p13', 'p13', x, y, z, [0, -9, 212]);
   // 도는 부분 (축 기준 좌표)
-  bx('rotor', -45, -49, -60, 45, -31, 110, C.wood, swing);
+  bx('rotor', -45, -49, -60, 45, -31, 110,  0xd9b27c, swing);
   stl('p04', 'p04', x, nz, ny, [0, -49, 0], swing);
   cyY('m8', 0, 0, 15, -57, -51.5, C.metal, swing, 6); cyY('m8', 0, 0, 8, -52, 25, C.metal, swing);
   cyY('m8', 0, 0, 16, 2.5, 4.1, C.metal, swing); cyY('m8', 0, 0, 15, 4.1, 10.6, C.metal, swing, 6); cyY('m8', 0, 0, 15, 10.6, 17.1, C.metal, swing, 6);

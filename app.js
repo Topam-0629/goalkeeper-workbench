@@ -49,19 +49,11 @@
       const k = .5, s2 = (x, y, w, h, t, n) => B(10 + x * k, 10 + y * k, w * k, h * k, t, n), one = [0, 1, 2], dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" class="dot"/>`;
        return `<figure><svg viewBox="0 0 470 320" role="img" aria-label="가진 폼보드 자르기"><rect x="10" y="10" width="450" height="300" class="sheet"/>${B(10, 10, 146, 280, '몸', '292×560')}${B(156, 10, 146, 280, '몸', '292×560')}<rect x="302" y="10" width="146" height="280" class="sheet"/><text x="375" y="146" text-anchor="middle" class="n">남겨 두기</text><text x="375" y="163" text-anchor="middle" class="s">자르지 않아요</text></svg></figure>`;
     },
-    fresh() {
-      const B = (x, y, w, h, t, n) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="cut"/><text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" class="n">${t}</text>${n ? `<text x="${x + w / 2}" y="${y + h / 2 + 17}" text-anchor="middle" class="s">${n}</text>` : ''}`;
-      const k = .5, s2 = (x, y, w, h, t, n) => B(10 + x * k, 10 + y * k, w * k, h * k, t, n), one = [0, 1, 2], dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" class="dot"/>`;
-       return `<figure><svg viewBox="0 0 320 470" role="img" aria-label="새 폼보드 자르기"><rect x="10" y="10" width="300" height="450" class="sheet"/>${s2(0, 0, 300, 300, '바닥', '300×300')}${s2(300, 0, 300, 300, '바닥', '300×300')}${one.map(i => s2(i * 190, 300, 190, 190, '받침판', '190×190')).join('')}${s2(0, 490, 190, 190, '받침판', '190×190')}${one.map(i => s2(190 + i * 120, 490, 120, 120, '네모', '120×120')).join('')}${s2(0, 680, 120, 120, '네모', '120×120')}${[0, 1, 2, 3].map(i => s2(120 + i * 90, 680, 90, 170, '회전', '')).join('')}</svg><figcaption>숫자는 mm예요. “회전”은 90×170 네 장이에요. 네모 4장은 비스듬히 반으로 잘라 삼각형 8장을 만들어요.</figcaption></figure>`;
+    spare() {
+      const B = (x, y, w, h, t, n) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="cut"/><text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" class="n">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 17}" text-anchor="middle" class="s">${n}</text>`;
+      return `<figure><svg viewBox="0 0 300 470" role="img" aria-label="남겨 둔 폼보드 자르기"><rect x="10" y="10" width="234" height="448" class="sheet"/>${[0, 1, 2].map(i => B(10 + i * 40, 10, 40, 400, '띠', '')).join('')}${[0, 1, 2, 3].map(i => B(130, 10 + i * 96, 96, 96, '네모', '120×120')).join('')}</svg><figcaption>남겨 둔 칸 292×560. 띠는 50×500 세 장, 숫자는 mm예요.</figcaption></figure>`;
     },
-    holes() {
-      const B = (x, y, w, h, t, n) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="cut"/><text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" class="n">${t}</text>${n ? `<text x="${x + w / 2}" y="${y + h / 2 + 17}" text-anchor="middle" class="s">${n}</text>` : ''}`;
-      const k = .5, s2 = (x, y, w, h, t, n) => B(10 + x * k, 10 + y * k, w * k, h * k, t, n), one = [0, 1, 2], dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" class="dot"/>`;
-       return `<figure><svg viewBox="0 0 470 330" role="img" aria-label="구멍 자리">
-      <rect x="15" y="60" width="152" height="152" class="cut"/>${dot(91, 141.6, 5)}<text x="91" y="48" text-anchor="middle" class="n">받침판</text><text x="91" y="166" text-anchor="middle" class="s">지름 12</text><text x="91" y="232" text-anchor="middle" class="s">아래에서 88, 옆에서 95</text>
-      <rect x="210" y="60" width="72" height="136" class="cut"/>${dot(246, 100, 3)}${dot(246, 148, 4)}${dot(246, 181.6, 3)}<text x="246" y="48" text-anchor="middle" class="n">회전판</text><text x="290" y="104" class="s">120 · M6</text><text x="290" y="152" class="s">60 · M8</text><text x="290" y="186" class="s">18 · M6</text><text x="250" y="216" text-anchor="middle" class="s">옆에서 45 (한가운데)</text>
-      <rect x="380" y="30" width="28" height="280" class="cut"/><rect x="391.5" y="238.8" width="5" height="8" rx="2.5" class="slit"/><rect x="391.5" y="295.9" width="5" height="8" rx="2.5" class="slit"/><text x="394" y="20" text-anchor="middle" class="n">등판</text><text x="414" y="247" class="s">120</text><text x="414" y="304" class="s">18</text><text x="372" y="262" text-anchor="end" class="s">폭 7, 세로 14</text><text x="372" y="278" text-anchor="end" class="s">세로로 길게</text></svg><figcaption>옆에 적힌 숫자는 모두 <b>아래 끝에서</b> 구멍 가운데까지의 높이(mm)예요.</figcaption></figure>`;
-    }
+    wood: () => `<figure class="wide"><a class="zoom" href="wood.png" data-zoom><img src="wood.png" alt="나무 도면. 자르는 크기와 구멍 자리" loading="lazy"></a><figcaption>누르면 크게 보여요. <a href="wood.pdf">인쇄용 PDF</a></figcaption></figure>`
   };
 
   // ── 화면 만들기
