@@ -49,14 +49,25 @@
       const k = .5, s2 = (x, y, w, h, t, n) => B(10 + x * k, 10 + y * k, w * k, h * k, t, n), one = [0, 1, 2], dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" class="dot"/>`;
        return `<figure><svg viewBox="0 0 470 320" role="img" aria-label="가진 폼보드 자르기"><rect x="10" y="10" width="450" height="300" class="sheet"/>${B(10, 10, 146, 280, '몸', '292×560')}${B(156, 10, 146, 280, '몸', '292×560')}<rect x="302" y="10" width="146" height="280" class="sheet"/><text x="375" y="146" text-anchor="middle" class="n">남겨 두기</text><text x="375" y="163" text-anchor="middle" class="s">자르지 않아요</text></svg></figure>`;
     },
+    plan() {
+      const r = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="var(--ink)" stroke-width="2"/>`, t = (x, y, s, c = 'n', a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`, ar = (x, y) => `<path d="M${x} ${y} h34 m-9 -7 l9 7 l-9 7" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+      const W = 'color-mix(in srgb,var(--blue) 60%,var(--bg))', O = 'color-mix(in srgb,var(--blue) 22%,var(--bg))', G = 'color-mix(in srgb,var(--sub) 45%,var(--bg))';
+      return `<figure><svg viewBox="0 0 370 560" role="img" aria-label="나무판이 어디에 쓰이는지">
+      ${t(10, 20, '두꺼운 판', 'n', 'start')}${r(10, 30, 130, 100, 'none')}${r(10, 44, 86, 86, W)}${r(98, 52, 42, 78, O)}${ar(158, 88)}${r(212, 44, 78, 86, W)}${r(316, 52, 42, 78, O)}${t(251, 150, '벽')}${t(337, 150, '도는 판')}
+      ${t(10, 188, '얇은 판', 'n', 'start')}${r(10, 198, 130, 84, G)}${ar(158, 240)}${r(222, 198, 130, 84, G)}${t(287, 302, '바닥 (그대로)')}
+      <path d="M10 326 H360" class="lead"/>${t(10, 350, '다 만들면 (옆에서 본 모습)', 'n', 'start')}
+      ${r(120, 520, 160, 12, G)}${r(168, 406, 15, 114, W)}${r(143, 424, 15, 86, O)}<path d="M183 446 V520 H255 Z" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><path d="M136 472 H196" stroke="var(--red)" stroke-width="5"/>
+      <rect x="96" y="362" width="8" height="140" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>
+      ${t(88, 400, '골키퍼', 's', 'end')}${t(88, 470, '도는 판', 'n', 'end')}<path d="M90 466 H142" class="lead"/><path d="M184 412 H214" class="lead"/>${t(218, 416, '벽', 'n', 'start')}${t(230, 466, '폼보드 삼각형', 's', 'start')}${t(290, 531, '바닥', 'n', 'start')}${t(60, 552, '← 공이 오는 쪽', 's', 'start')}</svg><figcaption>빨간 선은 볼트예요. 도는 판이 이 볼트를 축으로 좌우로 돌고, 골키퍼는 도는 판 앞에 붙어요. 점선은 나무가 아닌 부분이에요.</figcaption></figure>`;
+    },
     board18() {
       const X = x => 20 + x, Y = y => 250 - y;
       const R = (y, t) => `<path d="M${X(278)} ${Y(y)} H${X(288)}" class="lead"/><text x="${X(291)}" y="${Y(y) + 5}" class="s">${t}</text>`, B = (x, t) => `<path d="M${X(x)} ${Y(0)} V${Y(-12)}" class="lead"/><text x="${X(x)}" y="${Y(-27)}" text-anchor="middle" class="s">${t}</text>`;
       return `<figure><svg viewBox="0 0 370 310" role="img" aria-label="18mm 판에 그리는 선과 구멍 자리"><rect x="20" y="30" width="280" height="220" class="sheet"/><rect x="${X(0)}" y="${Y(190)}" width="185" height="190" class="cut"/><rect x="${X(188)}" y="${Y(170)}" width="90" height="170" class="cut"/>
-      <text x="${X(92)}" y="${Y(158)}" text-anchor="middle" class="n">받침판</text><text x="${X(92)}" y="${Y(141)}" text-anchor="middle" class="s">185×190</text><text x="${X(233)}" y="${Y(152)}" text-anchor="middle" class="n">회전판</text><text x="${X(233)}" y="${Y(137)}" text-anchor="middle" class="s">90×170</text>
+      <text x="${X(92)}" y="${Y(158)}" text-anchor="middle" class="n">벽</text><text x="${X(92)}" y="${Y(141)}" text-anchor="middle" class="s">185×190</text><text x="${X(233)}" y="${Y(152)}" text-anchor="middle" class="n">도는 판</text><text x="${X(233)}" y="${Y(137)}" text-anchor="middle" class="s">90×170</text>
       <circle cx="${X(92.5)}" cy="${Y(88)}" r="7" class="dot"/><text x="${X(92.5)}" y="${Y(62)}" text-anchor="middle" class="n">지름 12</text><text x="${X(92.5)}" y="${Y(46)}" text-anchor="middle" class="s">아래에서 88</text>
       ${[[18, '6.6'], [60, '8.5'], [120, '6.6']].map(h => `<circle cx="${X(233)}" cy="${Y(h[0])}" r="${h[1] / 2 + 1}" class="dot"/><text x="${X(226)}" y="${Y(h[0]) + 5}" text-anchor="end" class="n">${h[1]}</text>${R(h[0], h[0])}`).join('')}
-      ${B(92.5, '92.5')}${B(185, '185')}${B(233, '233')}${B(278, '278')}<text x="20" y="300" class="s">왼쪽 끝과 아래 끝에서 잰 값</text></svg><figcaption>숫자는 mm예요. 185와 188 사이는 톱이 지나가는 자리예요. 위쪽 점선 부분은 남는 나무예요.</figcaption></figure>`;
+      ${B(92.5, '92.5')}${B(185, '185')}${B(233, '233')}${B(278, '278')}<text x="20" y="300" class="s">왼쪽 끝과 아래 끝에서 잰 값</text></svg><figcaption>아래쪽 숫자는 왼쪽 끝에서, 오른쪽 숫자는 아래 끝에서 잰 mm예요. 두 네모 사이 3mm는 톱이 지나가는 틈이에요. 점선 쪽은 남는 나무예요.</figcaption></figure>`;
     },
     board10() {
       return `<figure><svg viewBox="0 0 390 270" role="img" aria-label="바닥판 구멍 자리"><rect x="20" y="30" width="300" height="200" class="cut"/><text x="170" y="22" text-anchor="middle" class="n">앞</text><path d="M20 99 H320" class="mid"/>
